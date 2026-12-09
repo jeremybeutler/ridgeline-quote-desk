@@ -41,3 +41,9 @@
 - user_prompt: "Ok, I want to use a multi-format llm to parse out the needed data. How do you recommend going about this so that the 3 required rfqs are locked in while doing a good job on the other rfqs"
 - assistant_response_summary: "Recommended native PDF document and image blocks plus pdfplumber text and numbered XLSX rows, a forced tool call with the Pydantic schema at temperature 0, validation with one repair retry, code-side grounding checks (as_written in source, quantity in as_written, table row count equals line count), synthetic few-shot examples not taken from rfq_01..03, response caching by file hash, and real vision extraction for rfq_04 with every line sent to review and the stub as fallback. Added an update section to plan.md."
 - files_affected: ".chat-history/log.md, /mnt/project-files/ridgeline-quote-desk/plan/plan.md"
+
+---
+- timestamp: "2026-12-09T18:45:26Z"
+- user_prompt: "Ok, which model is free and easy to set up for a project like this?"
+- assistant_response_summary: "Checked Google's Gemini API pricing page: Flash models (e.g. Gemini 3.8 Flash) have a free tier, but free-tier content is used to improve Google's products. Recommended Gemini Flash via an AI Studio key (google-genai SDK, GEMINI_API_KEY) for the demo, since it takes PDFs and images natively; production on the paid tier via Vertex AI in a US region. Alternatives: Anthropic API (not free, cents for 6 RFQs) or Ollama locally (free and private, but slower and weaker on handwriting)."
+- files_affected: ".chat-history/log.md"
